@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.recipemanager.controller.MainController">
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <HBox spacing="10">
+                <TextField fx:id="searchIngredient" promptText="Поиск по ингредиенту" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchCategory" promptText="Категория / Кухня" HBox.hgrow="ALWAYS"/>
+                <Button text="Найти" onAction="#handleSearch"/>
+            </HBox>
+            <HBox spacing="5">
+                <Button text="Добавить" onAction="#handleAdd"/>
+                <Button text="Изменить" onAction="#handleEdit"/>
+                <Button text="Удалить" onAction="#handleDelete"/>
+                <Button text="Список покупок" onAction="#handleGenerateShoppingList" style="-fx-base: #4CAF50;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="recipesTable">
+            <columns>
+                <TableColumn fx:id="colTitle" text="Название" prefWidth="200"/>
+                <TableColumn fx:id="colCuisine" text="Кухня" prefWidth="120"/>
+                <TableColumn fx:id="colCategory" text="Категория" prefWidth="120"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </center>
+    <bottom>
+        <TextArea fx:id="shoppingListOutput"
+                  promptText="Здесь появится список покупок..."
+                  editable="false"
+                  wrapText="true"
+                  prefHeight="100"/>
+    </bottom>
+</BorderPane>
